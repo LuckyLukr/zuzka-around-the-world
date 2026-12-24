@@ -7,6 +7,7 @@
 :root {
   --color-primary: #5F7D63;
   --color-on-primary: #000000;
+  --color-primary-deep: color-mix(in srgb, #5F7D63 80%, #FFFFFF);
   --color-accent: #8D4123;
   --color-surface: #FFFFFF;
   --color-text: #26332A;
@@ -461,6 +462,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 .jean-site-shell section h1,
 .jean-site-shell section h2 { text-wrap: balance; }
+/* T147 BR-11 — a title never runs out of its column, under a photograph or off the screen: its size steps down
+   for a long word first (heroTitleClass), and a word wider still than a column that cannot grow breaks. Not
+   anywhere: that would let every column shrink below its longest word and move layouts that work. Inside
+   :where, so a look that sets its own wrap keeps it (grand's anywhere, 8z80 SD-5). */
+:where(.jean-site-shell section) h1 { overflow-wrap: break-word; }
 /* Inside a photo band's scrim card every block must read white. The blocks
    arrive with their own INLINE color (var(--color-muted) — dark grey), and
    inline beats any selector, so this is the one place !important is the
